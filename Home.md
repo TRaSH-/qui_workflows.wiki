@@ -78,26 +78,26 @@ Tagging workflows label your torrents so other workflows and you can easily iden
 
 Delete workflows automatically remove torrents that meet certain conditions, keeping your client tidy.
 
-| File                                                      | What it does                                                                                                                                       |
-| :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Delete Single Episodes if you have the Season Pack.json` | Deletes single episodes if you have the season pack.                                                                                               |
-| `Delete noHL Tier 1.json`                                 | Deletes noHL Tier 1 **season packs** after 21 days and 12 hours. If the torrent has 3 or fewer seeders, it keeps seeding instead of being deleted. |
-| `Delete noHL Tier 2.json`                                 | Deletes noHL Tier 2 torrents after 21 days and 12 hours.                                                                                           |
-| `Delete noHL Tier 3.json`                                 | Deletes noHL Tier 3 torrents after 21 days and 12 hours.                                                                                           |
-| `Delete problem cross-seeds.json`                         | Deletes cross-seeds that have errors or issues.                                                                                                    |
-| `Delete stalled downloads.json`                           | Deletes downloads that are stuck and no longer making progress.                                                                                    |
-| `Delete unregistered torrents.json`                       | Deletes torrents that are no longer registered on the tracker.                                                                                     |
+| File                                                      | What it does                                                                                                                          |
+| :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `Delete Single Episodes if you have the Season Pack.json` | Deletes single episodes if you have the season pack.                                                                                  |
+| `Delete noHL Tier 1.json`                                 | Deletes noHL Tier 1 **season packs** after 21 days. If the torrent has 3 or fewer seeders, it keeps seeding instead of being deleted. |
+| `Delete noHL Tier 2.json`                                 | Deletes noHL Tier 2 torrents after 21 days.                                                                                           |
+| `Delete noHL Tier 3.json`                                 | Deletes noHL Tier 3 torrents after 21 days.                                                                                           |
+| `Delete problem cross-seeds.json`                         | Deletes cross-seeds that have errors or issues.                                                                                       |
+| `Delete stalled downloads.json`                           | Deletes downloads that are stuck and no longer making progress.                                                                       |
+| `Delete unregistered torrents.json`                       | Deletes torrents that are no longer registered on the tracker, but only after three days of inactivity.                               |
 
 > [!NOTE]
 > **Why does "Delete noHL Tier 1" only target season packs?**
 > Individual episodes are left alone on purpose. When a tracker replaces separate episodes with a season pack, the episode torrents become orphaned and are cleaned up automatically by qui's [Orphan Scan](https://getqui.com/docs/features/orphan-scan). Deleting episodes early could negatively affect your average seeding time.
 
 > [!NOTE]
-> **Why 21 days and 12 hours?**
-> The extra 12 hours prevents issues when your tracker does not record your seeding time.
+> **How do the seeding time workflows work?**
+> The noHL Tier 1-3 delete workflows and **Delete Single Episodes if you have the Season Pack** check **Seeding Time** instead of Completion Time. This prevents torrents from stopping before the preferred 21-day seeding period is reached.
 
 > [!NOTE]
-> **Delete unregistered torrents** has special handling for BHD tracker error messages, plus a separate group for SP. SP sends a tracker error when it rejects a `.torrent`, so its group works like the BHD one.
+> **Delete unregistered torrents** has a safeguard to prevent BHD false positives from deleting valid torrents: unregistered torrents are removed only after three days of inactivity. It also has special handling for BHD tracker error messages, plus a separate group for SP. SP sends a tracker error when it rejects a `.torrent`, so its group works like the BHD one.
 
 ### ▶️ Series Resume & Recheck Workflows
 
@@ -138,21 +138,21 @@ These workflows apply to torrents in your **Movies** category. They mirror the S
 
 ### 🗑️ Movie Delete Workflows
 
-| File                                | What it does                                                                                                                               |
-| :---------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| `Delete noHL Tier 1.json`           | Deletes noHL Tier 1 torrents after 21 days and 12 hours. If the torrent has 3 or fewer seeders, it keeps seeding instead of being deleted. |
-| `Delete noHL Tier 2.json`           | Deletes noHL Tier 2 torrents after 21 days and 12 hours.                                                                                   |
-| `Delete noHL Tier 3.json`           | Deletes noHL Tier 3 torrents after 21 days and 12 hours.                                                                                   |
-| `Delete problem cross-seeds.json`   | Deletes cross-seeds that have errors or issues.                                                                                            |
-| `Delete stalled downloads.json`     | Deletes downloads that are stuck and no longer making progress.                                                                            |
-| `Delete unregistered torrents.json` | Deletes torrents that are no longer registered on the tracker.                                                                             |
+| File                                | What it does                                                                                                                  |
+| :---------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| `Delete noHL Tier 1.json`           | Deletes noHL Tier 1 torrents after 21 days. If the torrent has 3 or fewer seeders, it keeps seeding instead of being deleted. |
+| `Delete noHL Tier 2.json`           | Deletes noHL Tier 2 torrents after 21 days.                                                                                   |
+| `Delete noHL Tier 3.json`           | Deletes noHL Tier 3 torrents after 21 days.                                                                                   |
+| `Delete problem cross-seeds.json`   | Deletes cross-seeds that have errors or issues.                                                                               |
+| `Delete stalled downloads.json`     | Deletes downloads that are stuck and no longer making progress.                                                               |
+| `Delete unregistered torrents.json` | Deletes torrents that are no longer registered on the tracker, but only after three days of inactivity.                       |
 
 > [!NOTE]
-> **Why 21 days and 12 hours?**
-> The extra 12 hours prevents issues when your tracker does not record your seeding time.
+> **How do the seeding time workflows work?**
+> The noHL Tier 1-3 delete workflows check **Seeding Time** instead of Completion Time. This prevents torrents from stopping before the preferred 21-day seeding period is reached.
 
 > [!NOTE]
-> **Delete unregistered torrents** has special handling for BHD tracker error messages, plus a separate group for SP. SP sends a tracker error when it rejects a `.torrent`, so its group works like the BHD one.
+> **Delete unregistered torrents** has a safeguard to prevent BHD false positives from deleting valid torrents: unregistered torrents are removed only after three days of inactivity. It also has special handling for BHD tracker error messages, plus a separate group for SP. SP sends a tracker error when it rejects a `.torrent`, so its group works like the BHD one.
 
 ### ▶️ Movie Resume & Recheck Workflows
 
@@ -193,7 +193,7 @@ A torrent tagged `noHL` means its files are **not hardlinked** to your media lib
 > [!TIP]
 > For more information on an optimal share and folder setup, see [TRaSH-Guides](https://trash-guides.info/File-and-Folder-Structure/).
 
-Torrents tagged as `noHL` are candidates for cleanup after 21 days and 12 hours.
+Torrents tagged as `noHL` are candidates for cleanup after 21 days.
 
 > For multi-instance setups, see qui's `HARDLINK_SCOPE_CROSS` field in the [Automations docs](https://getqui.com/docs/features/automations#cross-instance-hardlink-detection) for accurate noHL detection across all instances.
 
