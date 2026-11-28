@@ -4,6 +4,10 @@ This wiki documents ready-to-use [qui](https://github.com/autobrr/qui) workflows
 
 > New to qui workflows? See the [official Automations documentation](https://getqui.com/docs/features/automations) for a full breakdown of conditions, actions, and how workflows are evaluated.
 
+> [!CAUTION]
+> **Disclaimer**
+> All workflows are tested for several days or weeks before release. Even so, the **Delete Workflows** still carry a small risk of unwanted data loss if a tracker reports incorrect or bad messages. I take no responsibility for data loss caused by tracker errors or failure to follow a standard. Use of these workflows is always your own responsibility.
+
 ---
 
 ## Table of Contents
